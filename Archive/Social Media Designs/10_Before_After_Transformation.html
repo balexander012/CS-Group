@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Group - Before/After Transformation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #0a0a0a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px; }
+        .post-container { width: 1080px; height: 1080px; background: #f5f5f5; position: relative; overflow: hidden; }
+        .content { position: relative; z-index: 10; padding: 50px; height: 100%; display: flex; flex-direction: column; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+        .logo-area { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 45px; height: 45px; }
+        .logo-text { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; color: #1A4A7C; }
+        .transformation-badge { background: linear-gradient(135deg, #C62828, #8e1c1c); color: white; padding: 10px 20px; border-radius: 6px; font-weight: 600; font-size: 13px; letter-spacing: 1px; }
+        .transformation-area { flex: 1; display: flex; gap: 20px; }
+        .panel { flex: 1; border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1); }
+        .before-panel { background: #2d2d2d; }
+        .after-panel { background: #1a1a1a; }
+        .panel-label { position: absolute; top: 20px; left: 20px; padding: 10px 20px; border-radius: 6px; font-weight: 700; font-size: 14px; letter-spacing: 1px; z-index: 5; }
+        .before-panel .panel-label { background: #dc3545; color: white; }
+        .after-panel .panel-label { background: #28a745; color: white; }
+        .panel-content { height: 100%; padding: 80px 30px 30px; display: flex; flex-direction: column; }
+        .before-panel .visual-area { flex: 1; position: relative; }
+        .messy-cables { position: absolute; width: 100%; height: 100%; overflow: hidden; }
+        .cable { position: absolute; height: 4px; border-radius: 2px; }
+        .cable-1 { width: 200px; top: 20%; left: 10%; background: #e74c3c; transform: rotate(25deg); }
+        .cable-2 { width: 180px; top: 35%; left: 25%; background: #f39c12; transform: rotate(-15deg); }
+        .cable-3 { width: 220px; top: 50%; left: 5%; background: #3498db; transform: rotate(10deg); }
+        .cable-4 { width: 150px; top: 30%; left: 50%; background: #9b59b6; transform: rotate(-30deg); }
+        .cable-5 { width: 190px; top: 65%; left: 20%; background: #1abc9c; transform: rotate(20deg); }
+        .cable-6 { width: 160px; top: 80%; left: 35%; background: #e74c3c; transform: rotate(-10deg); }
+        .cable-7 { width: 130px; top: 45%; left: 60%; background: #f39c12; transform: rotate(35deg); }
+        .status-bad { position: absolute; bottom: 30px; left: 30px; right: 30px; background: rgba(220, 53, 69, 0.2); border: 2px solid rgba(220, 53, 69, 0.4); border-radius: 12px; padding: 20px; }
+        .status-bad h4 { color: #dc3545; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .status-bad ul { list-style: none; color: rgba(255, 255, 255, 0.7); font-size: 13px; }
+        .status-bad li { margin-bottom: 6px; }
+        .status-bad li::before { content: '✗ '; color: #dc3545; }
+        .after-panel .visual-area { flex: 1; position: relative; }
+        .organized-setup { position: absolute; width: 100%; height: 70%; display: flex; justify-content: center; align-items: center; gap: 20px; }
+        .server-rack { width: 120px; height: 200px; background: linear-gradient(180deg, #2d2d2d 0%, #1a1a1a 100%); border-radius: 8px; border: 2px solid #444; display: flex; flex-direction: column; padding: 10px; gap: 8px; }
+        .rack-unit { flex: 1; background: #333; border-radius: 4px; display: flex; align-items: center; justify-content: space-between; padding: 0 10px; }
+        .led-lights { display: flex; gap: 4px; }
+        .led { width: 6px; height: 6px; border-radius: 50%; animation: blink 2s ease-in-out infinite; }
+        .led-green { background: #28a745; }
+        .led-blue { background: #007bff; }
+        @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.3; } }
+        .vent-lines { display: flex; flex-direction: column; gap: 2px; }
+        .vent-line { width: 30px; height: 2px; background: #555; border-radius: 1px; }
+        .status-good { position: absolute; bottom: 30px; left: 30px; right: 30px; background: rgba(40, 167, 69, 0.2); border: 2px solid rgba(40, 167, 69, 0.4); border-radius: 12px; padding: 20px; }
+        .status-good h4 { color: #28a745; font-size: 14px; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+        .status-good ul { list-style: none; color: rgba(255, 255, 255, 0.9); font-size: 13px; }
+        .status-good li { margin-bottom: 6px; }
+        .status-good li::before { content: '✓ '; color: #28a745; font-weight: bold; }
+        .center-arrow { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2); z-index: 10; }
+        .center-arrow svg { width: 30px; height: 30px; fill: #C62828; }
+        .footer { display: flex; justify-content: space-between; align-items: center; margin-top: 30px; }
+        .result-text { font-family: 'Space Grotesk', sans-serif; font-size: 28px; font-weight: 700; color: #1a1a1a; }
+        .result-text span { color: #C62828; }
+        .cta-area { display: flex; align-items: center; gap: 20px; }
+        .cta-btn { background: #C62828; color: white; padding: 14px 28px; border-radius: 8px; font-weight: 600; font-size: 15px; }
+        .website { color: #666; font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="post-container">
+        <div class="content">
+            <div class="header">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="50" r="12" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="30" r="8" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="70" cy="50" r="15" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="70" r="10" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <line x1="38" y1="44" x2="44" y2="36" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="42" y1="50" x2="55" y2="50" stroke="#C62828" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">CS Group</span>
+                </div>
+                <div class="transformation-badge">🔧 TRANSFORMATION</div>
+            </div>
+            <div class="transformation-area">
+                <div class="panel before-panel">
+                    <div class="panel-label">BEFORE</div>
+                    <div class="panel-content">
+                        <div class="visual-area">
+                            <div class="messy-cables">
+                                <div class="cable cable-1"></div>
+                                <div class="cable cable-2"></div>
+                                <div class="cable cable-3"></div>
+                                <div class="cable cable-4"></div>
+                                <div class="cable cable-5"></div>
+                                <div class="cable cable-6"></div>
+                                <div class="cable cable-7"></div>
+                            </div>
+                        </div>
+                        <div class="status-bad">
+                            <h4>⚠️ Issues Found</h4>
+                            <ul>
+                                <li>Tangled, unlabeled cables</li>
+                                <li>No cable management</li>
+                                <li>Fire & safety hazards</li>
+                                <li>Difficult troubleshooting</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="center-arrow"><svg viewBox="0 0 24 24"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg></div>
+                <div class="panel after-panel">
+                    <div class="panel-label">AFTER</div>
+                    <div class="panel-content">
+                        <div class="visual-area">
+                            <div class="organized-setup">
+                                <div class="server-rack">
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-green"></div><div class="led led-green"></div><div class="led led-blue"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-green"></div><div class="led led-blue"></div><div class="led led-green"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-green"></div><div class="led led-green"></div><div class="led led-blue"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                </div>
+                                <div class="server-rack">
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-green" style="animation-delay: 0.3s;"></div><div class="led led-blue" style="animation-delay: 0.5s;"></div><div class="led led-green" style="animation-delay: 0.7s;"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-green" style="animation-delay: 0.2s;"></div><div class="led led-green" style="animation-delay: 0.4s;"></div><div class="led led-blue" style="animation-delay: 0.6s;"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                    <div class="rack-unit"><div class="led-lights"><div class="led led-blue" style="animation-delay: 0.1s;"></div><div class="led led-green" style="animation-delay: 0.3s;"></div><div class="led led-green" style="animation-delay: 0.5s;"></div></div><div class="vent-lines"><div class="vent-line"></div><div class="vent-line"></div><div class="vent-line"></div></div></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="status-good">
+                            <h4>✓ Results</h4>
+                            <ul>
+                                <li>Clean cable management</li>
+                                <li>Labeled & documented</li>
+                                <li>Improved airflow & cooling</li>
+                                <li>Easy maintenance</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="result-text">Network infrastructure upgrade: <span>Complete ✓</span></div>
+                <div class="cta-area"><div class="cta-btn">Get Your IT Assessment</div><span class="website">csgroup.tech</span></div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

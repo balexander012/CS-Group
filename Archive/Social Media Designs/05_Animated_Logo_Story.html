@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Group - Animated Logo Intro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Outfit', sans-serif; background: #0a0a0a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px; }
+        .post-container { width: 1080px; height: 1920px; background: linear-gradient(180deg, #0d1117 0%, #161b22 50%, #0d1117 100%); position: relative; overflow: hidden; }
+        .bg-grid { position: absolute; width: 100%; height: 100%; background-image: linear-gradient(rgba(198, 40, 40, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(198, 40, 40, 0.05) 1px, transparent 1px); background-size: 50px 50px; animation: gridMove 20s linear infinite; }
+        @keyframes gridMove { 0% { transform: translate(0, 0); } 100% { transform: translate(50px, 50px); } }
+        .glow-orb { position: absolute; border-radius: 50%; filter: blur(100px); }
+        .orb-1 { width: 500px; height: 500px; background: #C62828; top: 20%; left: -200px; opacity: 0.3; animation: orbFloat1 8s ease-in-out infinite; }
+        .orb-2 { width: 400px; height: 400px; background: #1A4A7C; bottom: 30%; right: -150px; opacity: 0.25; animation: orbFloat2 10s ease-in-out infinite; }
+        .orb-3 { width: 300px; height: 300px; background: #C62828; bottom: 10%; left: 30%; opacity: 0.2; animation: orbFloat1 12s ease-in-out infinite reverse; }
+        @keyframes orbFloat1 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(30px, -30px) scale(1.1); } }
+        @keyframes orbFloat2 { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-20px, 20px) scale(1.05); } }
+        .content { position: relative; z-index: 10; padding: 60px; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; }
+        .logo-animation { position: relative; width: 400px; height: 400px; margin-bottom: 60px; }
+        .logo-svg { width: 100%; height: 100%; }
+        .node { animation: nodeAppear 0.6s ease-out forwards; opacity: 0; }
+        .node-1 { animation-delay: 0.2s; } .node-2 { animation-delay: 0.4s; } .node-3 { animation-delay: 0.6s; } .node-4 { animation-delay: 0.8s; } .node-5 { animation-delay: 1.0s; }
+        @keyframes nodeAppear { 0% { opacity: 0; transform: scale(0); } 60% { transform: scale(1.2); } 100% { opacity: 1; transform: scale(1); } }
+        .connection { stroke-dasharray: 100; stroke-dashoffset: 100; animation: drawLine 0.8s ease-out forwards; }
+        .conn-1 { animation-delay: 1.2s; } .conn-2 { animation-delay: 1.4s; } .conn-3 { animation-delay: 1.6s; } .conn-4 { animation-delay: 1.8s; }
+        @keyframes drawLine { to { stroke-dashoffset: 0; } }
+        .logo-animation::after { content: ''; position: absolute; width: 100%; height: 100%; top: 0; left: 0; border-radius: 50%; border: 3px solid #C62828; opacity: 0; animation: logoPulse 2s ease-out infinite; animation-delay: 2.5s; }
+        @keyframes logoPulse { 0% { transform: scale(0.8); opacity: 0.8; } 100% { transform: scale(1.5); opacity: 0; } }
+        .brand-text { text-align: center; opacity: 0; animation: fadeUp 0.8s ease-out forwards; animation-delay: 2s; }
+        @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+        .company-name { font-size: 64px; font-weight: 800; color: white; letter-spacing: -2px; margin-bottom: 16px; }
+        .company-name span { color: #C62828; }
+        .full-name { font-size: 28px; color: rgba(255, 255, 255, 0.6); font-weight: 400; letter-spacing: 4px; text-transform: uppercase; }
+        .tagline { margin-top: 40px; opacity: 0; animation: fadeUp 0.8s ease-out forwards; animation-delay: 2.4s; }
+        .tagline-text { font-size: 32px; color: #C62828; font-weight: 600; letter-spacing: 6px; text-transform: uppercase; }
+        .services { display: flex; gap: 40px; margin-top: 80px; opacity: 0; animation: fadeUp 0.8s ease-out forwards; animation-delay: 2.8s; }
+        .service-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+        .service-icon { width: 80px; height: 80px; background: rgba(198, 40, 40, 0.15); border: 2px solid rgba(198, 40, 40, 0.3); border-radius: 20px; display: flex; align-items: center; justify-content: center; }
+        .service-icon svg { width: 36px; height: 36px; fill: #C62828; }
+        .service-label { font-size: 16px; color: rgba(255, 255, 255, 0.7); font-weight: 500; }
+        .cta-section { position: absolute; bottom: 100px; text-align: center; opacity: 0; animation: fadeUp 0.8s ease-out forwards; animation-delay: 3.2s; }
+        .cta-button { background: #C62828; color: white; padding: 24px 60px; border-radius: 60px; font-size: 22px; font-weight: 600; box-shadow: 0 10px 50px rgba(198, 40, 40, 0.4); margin-bottom: 20px; display: inline-block; }
+        .website { font-size: 20px; color: rgba(255, 255, 255, 0.5); }
+    </style>
+</head>
+<body>
+    <div class="post-container">
+        <div class="bg-grid"></div>
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+        <div class="content">
+            <div class="logo-animation">
+                <svg class="logo-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                    <line class="connection conn-1" x1="70" y1="88" x2="88" y2="72" stroke="#C62828" stroke-width="4"/>
+                    <line class="connection conn-2" x1="112" y1="72" x2="130" y2="88" stroke="#C62828" stroke-width="4"/>
+                    <line class="connection conn-3" x1="78" y1="100" x2="115" y2="100" stroke="#C62828" stroke-width="5"/>
+                    <line class="connection conn-4" x1="100" y1="125" x2="100" y2="145" stroke="#C62828" stroke-width="4" stroke-dasharray="8,8"/>
+                    <circle class="node node-1" cx="50" cy="100" r="20" fill="none" stroke="#C62828" stroke-width="5"/>
+                    <circle class="node node-2" cx="100" cy="60" r="14" fill="none" stroke="#C62828" stroke-width="5"/>
+                    <circle class="node node-3" cx="150" cy="100" r="26" fill="none" stroke="#C62828" stroke-width="5"/>
+                    <circle class="node node-4" cx="100" cy="160" r="18" fill="none" stroke="#C62828" stroke-width="5"/>
+                    <circle class="node node-5" cx="100" cy="100" r="12" fill="#C62828"/>
+                </svg>
+            </div>
+            <div class="brand-text">
+                <div class="company-name">CS<span>Group</span></div>
+                <div class="full-name">Convergence Solutions Group</div>
+            </div>
+            <div class="tagline">
+                <div class="tagline-text">IT · AV · Innovation</div>
+            </div>
+            <div class="services">
+                <div class="service-item">
+                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M17 1H7c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-2-2-2zm0 18H7V5h10v14z"/></svg></div>
+                    <span class="service-label">IT Support</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04C18.67 6.59 15.64 4 12 4 9.11 4 6.6 5.64 5.35 8.04 2.34 8.36 0 10.91 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96z"/></svg></div>
+                    <span class="service-label">Cloud</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M21 3H3c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h18c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H3V5h18v14zM9.5 10.5l2.5 3.01L14.5 10.5l3.5 4.5H6z"/></svg></div>
+                    <span class="service-label">AV</span>
+                </div>
+                <div class="service-item">
+                    <div class="service-icon"><svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg></div>
+                    <span class="service-label">Security</span>
+                </div>
+            </div>
+            <div class="cta-section">
+                <div class="cta-button">Book a Free Consultation</div>
+                <div class="website">csgroup.tech</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

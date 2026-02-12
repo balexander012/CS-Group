@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Group - Engagement Post</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #0a0a0a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px; }
+        .post-container { width: 1080px; height: 1080px; background: linear-gradient(145deg, #C62828 0%, #8e1c1c 50%, #6d1515 100%); position: relative; overflow: hidden; }
+        .deco-circle { position: absolute; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.1); }
+        .deco-1 { width: 500px; height: 500px; top: -250px; right: -250px; }
+        .deco-2 { width: 300px; height: 300px; bottom: -150px; left: -150px; }
+        .deco-3 { width: 100px; height: 100px; top: 40%; left: 10%; background: rgba(255, 255, 255, 0.05); }
+        .pattern-overlay { position: absolute; width: 100%; height: 100%; opacity: 0.03; font-size: 200px; font-weight: 800; color: white; display: flex; flex-wrap: wrap; gap: 50px; padding: 50px; overflow: hidden; }
+        .content { position: relative; z-index: 10; padding: 60px; height: 100%; display: flex; flex-direction: column; }
+        .header { display: flex; justify-content: space-between; align-items: center; }
+        .logo-white { display: flex; align-items: center; gap: 12px; }
+        .logo-icon { width: 45px; height: 45px; }
+        .logo-text { font-size: 16px; font-weight: 600; color: white; }
+        .engage-badge { background: rgba(255, 255, 255, 0.2); color: white; padding: 10px 20px; border-radius: 25px; font-size: 14px; font-weight: 600; }
+        .main { flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+        .question-icon { font-size: 80px; margin-bottom: 30px; animation: bounce 2s ease-in-out infinite; }
+        @keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-15px); } }
+        .question-text { font-size: 62px; font-weight: 800; color: white; line-height: 1.15; max-width: 800px; margin-bottom: 50px; }
+        .poll-options { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 700px; }
+        .poll-option { background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.25); padding: 24px 32px; border-radius: 16px; display: flex; align-items: center; gap: 20px; cursor: pointer; transition: all 0.3s ease; }
+        .poll-option:hover { background: rgba(255, 255, 255, 0.25); transform: scale(1.02); }
+        .option-letter { width: 50px; height: 50px; background: white; color: #C62828; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 700; flex-shrink: 0; }
+        .option-text { font-size: 22px; font-weight: 600; color: white; text-align: left; }
+        .footer { display: flex; justify-content: space-between; align-items: flex-end; }
+        .cta-text { color: rgba(255, 255, 255, 0.8); font-size: 18px; }
+        .cta-text span { font-weight: 700; color: white; }
+        .website { color: rgba(255, 255, 255, 0.6); font-size: 16px; }
+    </style>
+</head>
+<body>
+    <div class="post-container">
+        <div class="deco-circle deco-1"></div>
+        <div class="deco-circle deco-2"></div>
+        <div class="deco-circle deco-3"></div>
+        <div class="pattern-overlay">? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ? ?</div>
+        <div class="content">
+            <div class="header">
+                <div class="logo-white">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="50" r="12" fill="none" stroke="white" stroke-width="4"/>
+                            <circle cx="50" cy="30" r="8" fill="none" stroke="white" stroke-width="4"/>
+                            <circle cx="70" cy="50" r="15" fill="none" stroke="white" stroke-width="4"/>
+                            <circle cx="50" cy="70" r="10" fill="none" stroke="white" stroke-width="4"/>
+                            <line x1="38" y1="44" x2="44" y2="36" stroke="white" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="42" y1="50" x2="55" y2="50" stroke="white" stroke-width="3"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">CS Group</span>
+                </div>
+                <div class="engage-badge">💬 Let's Talk</div>
+            </div>
+            <div class="main">
+                <div class="question-icon">🤔</div>
+                <h1 class="question-text">What's your biggest IT headache right now?</h1>
+                <div class="poll-options">
+                    <div class="poll-option"><div class="option-letter">A</div><span class="option-text">Slow computers & network issues</span></div>
+                    <div class="poll-option"><div class="option-letter">B</div><span class="option-text">Cybersecurity concerns</span></div>
+                    <div class="poll-option"><div class="option-letter">C</div><span class="option-text">Cloud & remote work challenges</span></div>
+                    <div class="poll-option"><div class="option-letter">D</div><span class="option-text">Expensive, unreliable IT support</span></div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="cta-text">Drop your answer in the comments! 👇<br/><span>We read every single one.</span></div>
+                <div class="website">csgroup.tech</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

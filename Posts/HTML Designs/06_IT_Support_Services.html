@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Group - IT Support Services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background: #0a0a0a; display: flex; justify-content: center; align-items: center; min-height: 100vh; padding: 40px; }
+        .post-container { width: 1080px; height: 1080px; background: #ffffff; position: relative; overflow: hidden; }
+        .corner-accent { position: absolute; top: 0; right: 0; width: 400px; height: 400px; background: linear-gradient(135deg, #C62828 0%, transparent 70%); opacity: 0.08; }
+        .geo-circle { position: absolute; border: 3px solid #C62828; border-radius: 50%; opacity: 0.1; }
+        .geo-1 { width: 200px; height: 200px; bottom: -50px; left: -50px; }
+        .geo-2 { width: 80px; height: 80px; top: 300px; right: 80px; }
+        .content { position: relative; z-index: 10; padding: 60px; height: 100%; display: flex; flex-direction: column; }
+        .header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 50px; }
+        .logo-area { display: flex; align-items: center; gap: 14px; }
+        .logo-icon { width: 50px; height: 50px; }
+        .logo-text { font-size: 18px; font-weight: 700; color: #1A4A7C; }
+        .service-badge { display: flex; align-items: center; gap: 10px; background: #C62828; color: white; padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 14px; }
+        .main-section { flex: 1; display: flex; gap: 50px; }
+        .left-content { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+        .headline { font-size: 58px; font-weight: 800; color: #1a1a1a; line-height: 1.1; margin-bottom: 24px; }
+        .headline-accent { color: #C62828; }
+        .description { font-size: 20px; color: #555; line-height: 1.6; margin-bottom: 40px; max-width: 450px; }
+        .stats-row { display: flex; gap: 40px; }
+        .stat-item { text-align: left; }
+        .stat-number { font-size: 48px; font-weight: 800; color: #C62828; line-height: 1; }
+        .stat-label { font-size: 14px; color: #777; margin-top: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .right-content { width: 400px; display: flex; flex-direction: column; gap: 16px; justify-content: center; }
+        .feature-card { background: #f8f9fa; padding: 24px 28px; border-radius: 16px; display: flex; align-items: flex-start; gap: 16px; transition: all 0.3s ease; border: 2px solid transparent; }
+        .feature-card:hover { background: white; border-color: rgba(198, 40, 40, 0.2); transform: translateX(-5px); box-shadow: 10px 10px 30px rgba(0, 0, 0, 0.08); }
+        .feature-icon { width: 50px; height: 50px; background: linear-gradient(135deg, #C62828, #8e1c1c); border-radius: 12px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .feature-icon svg { width: 24px; height: 24px; fill: white; }
+        .feature-text h3 { font-size: 18px; font-weight: 700; color: #1a1a1a; margin-bottom: 6px; }
+        .feature-text p { font-size: 14px; color: #666; line-height: 1.5; }
+        .footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 40px; padding-top: 30px; border-top: 2px solid #f0f0f0; }
+        .cta-area { display: flex; align-items: center; gap: 20px; }
+        .cta-btn { background: #1A4A7C; color: white; padding: 16px 32px; border-radius: 8px; font-weight: 600; font-size: 16px; }
+        .website { font-size: 16px; color: #999; }
+        .tagline { font-size: 14px; color: #999; letter-spacing: 2px; text-transform: uppercase; }
+    </style>
+</head>
+<body>
+    <div class="post-container">
+        <div class="corner-accent"></div>
+        <div class="geo-circle geo-1"></div>
+        <div class="geo-circle geo-2"></div>
+        <div class="content">
+            <div class="header">
+                <div class="logo-area">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="50" r="12" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="30" r="8" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="70" cy="50" r="15" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="70" r="10" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <line x1="38" y1="44" x2="44" y2="36" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="56" y1="34" x2="62" y2="42" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="42" y1="50" x2="55" y2="50" stroke="#C62828" stroke-width="3"/>
+                            <line x1="50" y1="60" x2="50" y2="40" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">CS Group</span>
+                </div>
+                <div class="service-badge">🖥️ IT SUPPORT</div>
+            </div>
+            <div class="main-section">
+                <div class="left-content">
+                    <h1 class="headline">IT That Actually <span class="headline-accent">Works For You</span></h1>
+                    <p class="description">Proactive monitoring, rapid response, and expert support — so you can focus on growing your business, not fixing tech problems.</p>
+                    <div class="stats-row">
+                        <div class="stat-item"><div class="stat-number">15</div><div class="stat-label">Min Response</div></div>
+                        <div class="stat-item"><div class="stat-number">99.5%</div><div class="stat-label">Uptime</div></div>
+                        <div class="stat-item"><div class="stat-number">24/7</div><div class="stat-label">Monitoring</div></div>
+                    </div>
+                </div>
+                <div class="right-content">
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M12 6v3l4-4-4-4v3c-4.42 0-8 3.58-8 8 0 1.57.46 3.03 1.24 4.26L6.7 14.8c-.45-.83-.7-1.79-.7-2.8 0-3.31 2.69-6 6-6zm6.76 1.74L17.3 9.2c.44.84.7 1.79.7 2.8 0 3.31-2.69 6-6 6v-3l-4 4 4 4v-3c4.42 0 8-3.58 8-8 0-1.57-.46-3.03-1.24-4.26z"/></svg></div>
+                        <div class="feature-text"><h3>Proactive Monitoring</h3><p>We catch issues before they become problems</p></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg></div>
+                        <div class="feature-text"><h3>Helpdesk Support</h3><p>Real humans, real solutions, really fast</p></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M1 21h22L12 2 1 21zm12-3h-2v-2h2v2zm0-4h-2v-4h2v4z"/></svg></div>
+                        <div class="feature-text"><h3>Security Updates</h3><p>Always patched, always protected</p></div>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-5 14H7v-2h7v2zm3-4H7v-2h10v2zm0-4H7V7h10v2z"/></svg></div>
+                        <div class="feature-text"><h3>Monthly Reports</h3><p>Full visibility into your IT health</p></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer">
+                <div class="cta-area"><div class="cta-btn">Get IT Support Quote</div><span class="website">csgroup.tech</span></div>
+                <div class="tagline">IT. AV. Innovation. Delivered.</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

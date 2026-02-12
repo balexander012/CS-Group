@@ -1,0 +1,37 @@
+Generating 450 frames at 1080x1920 @ 30fps...
+  Frame 0/450 (0.0s)
+  Frame 30/450 (1.0s)
+  Frame 60/450 (2.0s)
+  Frame 90/450 (3.0s)
+  Frame 120/450 (4.0s)
+  Frame 150/450 (5.0s)
+  Frame 180/450 (6.0s)
+  Frame 210/450 (7.0s)
+  Frame 240/450 (8.0s)
+  Frame 270/450 (9.0s)
+  Frame 300/450 (10.0s)
+  Frame 330/450 (11.0s)
+  Frame 360/450 (12.0s)
+  Frame 390/450 (13.0s)
+  Frame 420/450 (14.0s)
+Generating audio...
+Audio written: /tmp/cs_group_reel_build/_audio.wav
+Encoding video with ffmpeg...
+ffmpeg error:
+ffmpeg version 8.0.1 Copyright (c) 2000-2025 the FFmpeg developers
+  built with Apple clang version 16.0.0 (clang-1600.0.26.6)
+  configuration: --prefix=/usr/local/Cellar/ffmpeg/8.0.1_1 --enable-shared --enable-pthreads --enable-version3 --cc=clang --host-cflags= --host-ldflags= --enable-ffplay --enable-gpl --enable-libsvtav1 --enable-libopus --enable-libx264 --enable-libmp3lame --enable-libdav1d --enable-libvpx --enable-libx265 --enable-videotoolbox --enable-audiotoolbox
+  libavutil      60.  8.100 / 60.  8.100
+  libavcodec     62. 11.100 / 62. 11.100
+  libavformat    62.  3.100 / 62.  3.100
+  libavdevice    62.  1.100 / 62.  1.100
+  libavfilter    11.  4.100 / 11.  4.100
+  libswscale      9.  1.100 /  9.  1.100
+  libswresample   6.  1.100 /  6.  1.100
+Input #0, image2, from '/tmp/cs_group_reel_build/_frames/frame_%05d.png':
+  Duration: 00:00:03.37, start: 0.000000, bitrate: N/A
+  Stream #0:0: Video: png, rgb24(pc, gbr/unknown/unknown), 1080x1920, 30 fps, 30 tbr, 30 tbn
+[in#1 @ 0x7fa8872073c0] Error opening input: No such file or directory
+Error opening input file /tmp/cs_group_reel_build/_audio.wav.
+Error opening input files: No such file or directory
+

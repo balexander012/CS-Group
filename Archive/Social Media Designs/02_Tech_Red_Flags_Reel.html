@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CS Group - Tech Red Flags Reel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .post-container {
+            width: 1080px;
+            height: 1920px;
+            background: linear-gradient(165deg, #0d1117 0%, #161b22 40%, #1a1a2e 70%, #0d1117 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animated grid background */
+        .grid-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(198, 40, 40, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(198, 40, 40, 0.04) 1px, transparent 1px);
+            background-size: 50px 50px;
+        }
+        
+        /* Glowing orbs */
+        .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.4;
+        }
+        
+        .orb-1 {
+            width: 500px;
+            height: 500px;
+            background: #C62828;
+            top: -150px;
+            left: -150px;
+            animation: float1 8s ease-in-out infinite;
+        }
+        
+        .orb-2 {
+            width: 400px;
+            height: 400px;
+            background: #1A4A7C;
+            bottom: 400px;
+            right: -150px;
+            animation: float2 10s ease-in-out infinite;
+        }
+        
+        @keyframes float1 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(40px, 40px) scale(1.1); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(-30px, -30px) scale(1.05); }
+        }
+        
+        .content {
+            position: relative;
+            z-index: 10;
+            padding: 80px 60px;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Header */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+        
+        .logo-icon {
+            width: 70px;
+            height: 70px;
+        }
+        
+        .logo-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .logo-text {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 28px;
+            font-weight: 600;
+            color: #ffffff;
+        }
+        
+        /* Main content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+        }
+        
+        .intro-text {
+            font-size: 28px;
+            color: rgba(255, 255, 255, 0.6);
+            text-transform: uppercase;
+            letter-spacing: 6px;
+            margin-bottom: 30px;
+            animation: fadeInDown 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .headline {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 82px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.05;
+            margin-bottom: 60px;
+            animation: fadeInUp 0.8s ease-out 0.3s forwards;
+            opacity: 0;
+        }
+        
+        .headline .red {
+            color: #C62828;
+        }
+        
+        .headline .flag-emoji {
+            display: inline-block;
+            animation: wave 1s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Red flags list */
+        .flags-container {
+            width: 100%;
+            max-width: 900px;
+        }
+        
+        .flag-item {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 20px;
+            padding: 35px 40px;
+            margin-bottom: 25px;
+            opacity: 0;
+            transform: translateX(-50px);
+        }
+        
+        .flag-item:nth-child(1) {
+            animation: slideIn 0.6s ease-out 0.8s forwards;
+        }
+        .flag-item:nth-child(2) {
+            animation: slideIn 0.6s ease-out 1.4s forwards;
+        }
+        .flag-item:nth-child(3) {
+            animation: slideIn 0.6s ease-out 2.0s forwards;
+        }
+        .flag-item:nth-child(4) {
+            animation: slideIn 0.6s ease-out 2.6s forwards;
+        }
+        .flag-item:nth-child(5) {
+            animation: slideIn 0.6s ease-out 3.2s forwards;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .flag-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(198, 40, 40, 0.15);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        
+        .flag-icon svg {
+            width: 36px;
+            height: 36px;
+            stroke: #C62828;
+            fill: none;
+            stroke-width: 2;
+        }
+        
+        .flag-text {
+            font-size: 32px;
+            color: #ffffff;
+            font-weight: 500;
+            text-align: left;
+            line-height: 1.3;
+        }
+        
+        /* CTA Section */
+        .cta-section {
+            margin-top: 60px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 3.8s forwards;
+        }
+        
+        .cta-text {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 30px;
+        }
+        
+        .cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 22px;
+            flex-wrap: wrap;
+        }
+
+        .cta-pill {
+            min-width: 320px;
+            padding: 18px 28px 20px;
+            border-radius: 999px;
+            border: 1px solid rgba(198, 40, 40, 0.35);
+            background: rgba(255, 255, 255, 0.04);
+            box-shadow: 0 10px 30px rgba(198, 40, 40, 0.18);
+            text-align: center;
+        }
+
+        .cta-label {
+            display: block;
+            font-size: 12px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: rgba(198, 40, 40, 0.9);
+            margin-bottom: 6px;
+        }
+
+        .cta-value {
+            display: block;
+            font-size: 26px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+        }
+        
+        /* Footer */
+        .footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-top: 40px;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease-out 4.2s forwards;
+        }
+        
+        .website {
+            font-size: 26px;
+            color: rgba(255, 255, 255, 0.5);
+            font-weight: 500;
+            letter-spacing: 3px;
+        }
+        
+        /* Progress bar */
+        .progress-bar {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            height: 8px;
+            background: linear-gradient(90deg, #C62828, #ff5252);
+            animation: progress 5s linear forwards;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        @keyframes progress {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+    <div class="post-container">
+        <div class="grid-bg"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        
+        <div class="content">
+            <div class="header">
+                <div class="logo-container">
+                    <div class="logo-icon">
+                        <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="30" cy="50" r="12" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="30" r="8" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="70" cy="50" r="15" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <circle cx="50" cy="70" r="10" fill="none" stroke="#C62828" stroke-width="4"/>
+                            <line x1="38" y1="44" x2="44" y2="36" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="56" y1="34" x2="62" y2="42" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                            <line x1="42" y1="50" x2="55" y2="50" stroke="#C62828" stroke-width="3"/>
+                            <line x1="50" y1="60" x2="50" y2="40" stroke="#C62828" stroke-width="3" stroke-dasharray="4,4"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">CS Group</span>
+                </div>
+            </div>
+            
+            <div class="main-content">
+                <div class="intro-text">Is Your Business Showing</div>
+                <h1 class="headline">Tech <span class="red">Red Flags</span> <span class="flag-emoji">🚩</span></h1>
+                
+                <div class="flags-container">
+                    <div class="flag-item">
+                        <div class="flag-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 2v10l4.5 2.5M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="flag-text">Computers take forever to boot up</span>
+                    </div>
+                    
+                    <div class="flag-item">
+                        <div class="flag-icon">
+                            <svg viewBox="0 0 24 24"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 0 1-3.46 0" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="flag-text">"Your password has been compromised" alerts</span>
+                    </div>
+                    
+                    <div class="flag-item">
+                        <div class="flag-icon">
+                            <svg viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="flag-text">WiFi drops in the middle of meetings</span>
+                    </div>
+                    
+                    <div class="flag-item">
+                        <div class="flag-icon">
+                            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="flag-text">No backup plan if things crash</span>
+                    </div>
+                    
+                    <div class="flag-item">
+                        <div class="flag-icon">
+                            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" stroke-linecap="round" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        </div>
+                        <span class="flag-text">"We'll deal with security later"</span>
+                    </div>
+                </div>
+                
+                <div class="cta-section">
+                    <p class="cta-text">Call or email us today.</p>
+                    <div class="cta-actions">
+                        <div class="cta-pill">
+                            <span class="cta-label">Call</span>
+                            <span class="cta-value">(484) 643-0476</span>
+                        </div>
+                        <div class="cta-pill">
+                            <span class="cta-label">Email</span>
+                            <span class="cta-value">info@csgroup.tech</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer">
+                <span class="website">csgroup.tech</span>
+            </div>
+        </div>
+        
+        <div class="progress-bar"></div>
+    </div>
+</body>
+</html>

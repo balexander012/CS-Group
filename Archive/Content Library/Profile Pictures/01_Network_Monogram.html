@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CS Group Profile Picture 1 - Network Monogram</title>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            background: #0a0a0a;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            gap: 60px;
+            padding: 40px;
+            flex-wrap: wrap;
+        }
+        .label {
+            color: #666;
+            font-family: sans-serif;
+            font-size: 14px;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .container { text-align: center; }
+        
+        /* Instagram/Facebook - 1080x1080 */
+        .profile-ig {
+            width: 1080px;
+            height: 1080px;
+            background: linear-gradient(145deg, #1A4A7C 0%, #0d2840 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* LinkedIn - 400x400 */
+        .profile-li {
+            width: 400px;
+            height: 400px;
+            background: linear-gradient(145deg, #1A4A7C 0%, #0d2840 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .profile-ig .letters {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 420px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .profile-li .letters {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 156px;
+            font-weight: 700;
+            color: #ffffff;
+            letter-spacing: -8px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        /* Network nodes background */
+        .profile-ig .node {
+            position: absolute;
+            border-radius: 50%;
+            border: 4px solid rgba(198, 40, 40, 0.6);
+            z-index: 1;
+        }
+        .profile-ig .node1 { width: 120px; height: 120px; top: 80px; left: 150px; }
+        .profile-ig .node2 { width: 80px; height: 80px; top: 200px; right: 120px; }
+        .profile-ig .node3 { width: 100px; height: 100px; bottom: 150px; left: 100px; }
+        .profile-ig .node4 { width: 60px; height: 60px; bottom: 200px; right: 180px; }
+        .profile-ig .node5 { width: 90px; height: 90px; top: 400px; left: 80px; }
+        
+        .profile-li .node {
+            position: absolute;
+            border-radius: 50%;
+            border: 2px solid rgba(198, 40, 40, 0.6);
+            z-index: 1;
+        }
+        .profile-li .node1 { width: 45px; height: 45px; top: 30px; left: 55px; }
+        .profile-li .node2 { width: 30px; height: 30px; top: 75px; right: 45px; }
+        .profile-li .node3 { width: 38px; height: 38px; bottom: 55px; left: 38px; }
+        .profile-li .node4 { width: 22px; height: 22px; bottom: 75px; right: 68px; }
+        .profile-li .node5 { width: 34px; height: 34px; top: 150px; left: 30px; }
+        
+        /* Red accent glow */
+        .profile-ig::after, .profile-li::after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 60%;
+            background: radial-gradient(circle, rgba(198, 40, 40, 0.3) 0%, transparent 70%);
+            bottom: -20%;
+            right: -20%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="label">Instagram / Facebook (1080x1080)</div>
+        <div class="profile-ig">
+            <div class="node node1"></div>
+            <div class="node node2"></div>
+            <div class="node node3"></div>
+            <div class="node node4"></div>
+            <div class="node node5"></div>
+            <span class="letters">CS</span>
+        </div>
+    </div>
+    
+    <div class="container">
+        <div class="label">LinkedIn (400x400)</div>
+        <div class="profile-li">
+            <div class="node node1"></div>
+            <div class="node node2"></div>
+            <div class="node node3"></div>
+            <div class="node node4"></div>
+            <div class="node node5"></div>
+            <span class="letters">CS</span>
+        </div>
+    </div>
+</body>
+</html>
